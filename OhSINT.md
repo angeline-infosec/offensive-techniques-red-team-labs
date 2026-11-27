@@ -74,7 +74,7 @@ Everything came from things he published himself: a username in the image metada
 
 ## What I learned
 
-This was my first time using WiGLE, and I did not know what a BSSID was before the room, so looking it up was most of the learning. The wider lesson is how a single identifier can be pivoted on. One username from a metadata field opened up three platforms, and one post on one of them opened up a location.
+This was my first time using WiGLE, and I didn't know what a BSSID was before the room, so most of the learning was about what it is and why it can be traced. What surprised me is how quickly one small detail leads to the next and how it may eventually lead to exposing sensitive information without you realizing it. The copyright field in the image gave me a username, the username led to his X, GitHub, and blog accounts, and a single post on X gave me a hardware address that led to a location. Each piece looked harmless on its own, but once I had one, finding the next took very little effort.
 
 ## Q&A
 
@@ -93,3 +93,7 @@ A: It is the MAC address of a particular Wi-Fi access point. Databases such as W
 **Q: How would you reduce this kind of exposure?**
 
 A: Remove metadata before publishing images, avoid posting identifiers like BSSIDs, keep personal contact details off public profiles and repositories, and never share credentials in public.
+
+**Q: How do you remove metadata from an image before sharing it?**
+
+A: On Windows, right-click the file, open Properties, go to the Details tab, choose "Remove Properties and Personal Information" and create a copy with all possible properties removed. This may not clear everything, so check the copy afterwards. With exiftool, `exiftool -all= image.jpg` deletes all metadata and works best on JPEG files. For JPEGs, the exiftool FAQ suggests a variant that keeps the colour profile so the image looks the same: `exiftool -ext jpg -all= --icc_profile:all -tagsfromfile @ -colorspacetags DIR`. Running `exiftool image.jpg` again on the result confirms the GPS and copyright fields are gone.
