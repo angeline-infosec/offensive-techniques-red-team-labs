@@ -36,7 +36,7 @@ The goal of this repository is to document real-world attack techniques, enumera
 
 * [PHP2Shell](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/PHP2Shell.md)
   
-* [OhSINT](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/OhSINT.md)
+* [OhSINT](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/OhSINT.md) - Easy OSINT room that starts from a single image. Exiftool metadata gives a username, which leads to his X, GitHub and blog accounts, and a BSSID from one of his posts resolves to an SSID and location through WiGLE.
 
 
 
