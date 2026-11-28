@@ -30,11 +30,11 @@ The goal of this repository is to document real-world attack techniques, enumera
 
 * [Overflow the Jackpot](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/tree/main/Overflow%20The%20Jackpot%20CTF) (5 tasks) - A casino-themed TryHackMe CTF room with five standalone challenges.
 
-* [Bypass Disable Functions](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/Bypass%20Disable%20Functions.md)
+* [Bypass Disable Functions](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/Bypass%20Disable%20Functions.md) - A file upload bypass chained into PHP disable_functions evasion. A magic-byte-spoofed PHP file gets past image validation, then Chankro abuses mail() and LD_PRELOAD to hijack sendmail and get a reverse shell despite exec, system, and shell_exec all being disabled.
 
-* [Sch3Ma D3Mon](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/Sch3Ma%20D3Mon.md)
+* [Sch3Ma D3Mon](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/Sch3Ma%20D3Mon.md) - Starts from a TLS-encrypted pcap. Decrypting it with a leaked session key log recovers login credentials, which lead to a SQL injection in a marketplace search field. The injection reaches lib_mysqludf_sys.so's sys_eval(), turning a data-only injection into OS command execution, used to decrypt GPG-protected receipts and locate and defang a ransomware sample built with a hardcoded encryption key.
 
-* [PHP2Shell](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/PHP2Shell.md)
+* [PHP2Shell](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/PHP2Shell.md) -  A PHP runtime vulnerability (CVE-2026-109618/109619), not an application bug. An out-of-memory bailout during session.upload_progress handling leaves a dangling pointer that a follow-up request can reoccupy, first to leak server memory and defeat ASLR, then to overwrite a destructor pointer and get system() called, giving unauthenticated RCE against a page with no login, upload feature, or application code involved.
   
 * [OhSINT](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/OhSINT.md) - Easy OSINT room that starts from a single image. Exiftool metadata gives a username, which leads to his X, GitHub and blog accounts, and a BSSID from one of his posts resolves to an SSID and location through WiGLE.
   
