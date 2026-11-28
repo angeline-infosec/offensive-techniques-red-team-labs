@@ -40,6 +40,8 @@ The goal of this repository is to document real-world attack techniques, enumera
   
 * [Prompt Injection](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/Prompt%20Injection.md) - A TryHackMe room on attacking an autonomous AI agent that runs the Wareville Christmas calendar. The agent's visible chain-of-thought reveals its available functions, and the unprotected get_logs function leaks the token needed to call reset_holiday and restore the calendar
 
+* [Password Cracking](https://github.com/angeline-infosec/offensive-techniques-red-team-labs/blob/main/Password%20Cracking.md) - A TryHackMe room on cracking a password-protected PDF and ZIP file. pdfcrack and John the Ripper (via zip2john) recover both passwords from rockyou.txt, followed by the process and GPU telemetry that would detect offline password cracking in a monitored environment.
+
 
 
 
