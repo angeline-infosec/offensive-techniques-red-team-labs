@@ -10,13 +10,29 @@ Sir Carrotbane finds a locked PDF and ZIP labeled "North Pole Asset List" buried
 
 ## Background
 
-Attackers don't break the encryption itself, that would take far too long against anything modern. They guess the password instead. A dictionary attack tries a precompiled wordlist, often built from leaked breach passwords and predictable patterns like name-and-date combinations, and it succeeds quickly whenever the target reused a weak password somewhere in that history. A brute-force attack tries every possible character combination instead, which guarantees a result eventually but gets exponentially slower as password length and complexity grow. A mask attack narrows that search to a known format, such as `?l?l?l?d?d` for three lowercase letters followed by two digits, to cut the search space down when there's some idea of how the password is structured.
+Attackers don't break the encryption itself, that would take far too long against anything modern, so they guess the password instead. 
 
-In practice attackers work through these in order: a generic wordlist first, then a more targeted one built around the target's own naming conventions if that fails, then a mask or incremental attack on short passwords, with GPU acceleration brought in if the algorithm allows it. PDF and ZIP also use different key derivation schemes, which is part of why they need different tools.
+Dictionary attacks, brute force attacks, and mask attacks are password-guessing methods that differ in how they search possible combinations. Brute force tests every possible character combination, dictionary attacks test curated wordlists of likely passwords, and mask attacks brute-force only specific character patterns or positions.
+
+
+### dictionary attack
+A dictionary attack tries a precompiled wordlist, often built from leaked breach passwords and predictable patterns like name-and-date combinations, and it succeeds quickly whenever the target reused a weak password somewhere in that history. 
+
+### brute-force attack
+A brute-force attack tries every possible character combination. It is a trial-and-error cracking method that systematically tests every possible combination of characters (letters, numbers, and symbols) until it finds the exact password or encryption key.
+
+### mask attack
+A targeted form of brute-force attack that restricts guesses to a specific pattern or template (a "mask"), defining which character types (such as uppercase letters, lowercase letters, digits, or symbols) can appear at each position in the password.
+
+
+In practice, attackers work through these in order: a generic wordlist first, then a more targeted one built around the target's naming conventions if that fails, then a mask or incremental attack on short passwords, with GPU acceleration if the algorithm allows it. PDF and ZIP also use different key-derivation schemes, which is why they need different tools.
 
 ## Walkthrough
 
 I connected over SSH and moved into the `Desktop` directory, where `flag.pdf` and `flag.zip` were sitting.
+
+<img width="741" height="748" alt="image" src="https://github.com/user-attachments/assets/13efb569-b14d-4636-bdcc-6482e3afce9d" />
+
 
 **1. Confirming the file types.** Ran `file` on both before picking a tool, since the format decides what's worth trying:
 
@@ -26,6 +42,9 @@ flag.pdf: PDF document, version 1.7, 1 page(s)
 ubuntu@tryhackme:~/Desktop$ file flag.zip
 flag.zip: Zip archive data, at least v2.0 to extract, compression method=AES Encrypted
 ```
+
+<img width="741" height="185" alt="image" src="https://github.com/user-attachments/assets/494999f8-8da4-4b23-9917-e41265de5e9d" />
+
 
 The zip's output already flagged it as AES-encrypted, which mattered later.
 
@@ -37,9 +56,19 @@ pdfcrack -f flag.pdf -w /usr/share/wordlists/rockyou.txt
 
 `-f` is the target file, `-w` is the wordlist. The password came back almost instantly: `naughtylist`.
 
+<img width="795" height="257" alt="image" src="https://github.com/user-attachments/assets/bac004a1-bee1-447f-bb37-77df7f553afa" />
+
+
 With the password in hand, I just double-clicked `flag.pdf` and entered `naughtylist` at the prompt. The document viewer opened straight to the flag.
 
 **Flag:** `THM{Cr4ck1ng_PDFs_1s_34$y}`
+
+<img width="736" height="440" alt="image" src="https://github.com/user-attachments/assets/517d8128-e3cc-4cff-921a-d6391327cdff" />
+
+Alternatively, to view the flag in the terminal itself, I used the command `pdftotext -upw 'naughtylist' ~/Desktop/flag.pdf - `
+
+<img width="873" height="110" alt="image" src="https://github.com/user-attachments/assets/24ec175d-764d-43c8-9222-84ef58d28009" />
+
 
 **3. Cracking the ZIP.** ZIP needs its password hash pulled into a format John can read first. Went with John over `fcrackzip` mainly because it's the tool I already know:
 
@@ -50,9 +79,17 @@ john --wordlist=/usr/share/wordlists/rockyou.txt ziphash.txt
 
 `zip2john` extracts the hash from the zip's AES metadata. The wordlist run cracked it in under a second: `winter4ever`.
 
+<img width="1530" height="95" alt="image" src="https://github.com/user-attachments/assets/90e3de47-995d-4abb-bbc7-b615aa52b8be" />
+
+<img width="1540" height="242" alt="image" src="https://github.com/user-attachments/assets/a11624e6-63a2-4186-b05d-563d84c8b9ba" />
+
+
 Same approach as the PDF: double-clicked `flag.zip`, extracted it with `winter4ever`, then opened the resulting `flag.txt` in a text editor.
 
 **Flag:** `THM{Cr4ck1n6_z1p$_1s_34$yyyy}`
+
+<img width="802" height="621" alt="image" src="https://github.com/user-attachments/assets/5ccdf80d-3322-4acf-8dcb-41432b230e32" />
+
 
 ## Why it worked
 
@@ -79,7 +116,7 @@ If something like this does get flagged, the response follows a standard pattern
 
 **What's the difference between a dictionary attack and a brute-force/mask attack?**
 
-A dictionary attack tries entries from a precompiled wordlist of likely passwords. A brute-force attack tries every possible character combination, and a mask attack narrows that search to a specific pattern (length, character types) to cut down the search space when the attacker has some idea how the password is structured.
+A dictionary attack tries entries from a precompiled wordlist of likely passwords. A brute-force attack tries every possible character combination, and a mask attack narrows that search to a specific pattern (length, character types) when the attacker has some idea how the password is structured.
 
 **Why are PDF and ZIP passwords crackable offline in the first place?**
 
