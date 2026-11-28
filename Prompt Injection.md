@@ -86,7 +86,7 @@ The room mentions this step may need more than one attempt, since the model's ou
 - **Detecting it:** look for tool calls that do not match the user's request, repeated `policy_block` errors followed by a success, and a privileged function called right after a log or config read.
 - **Fixes:** keep the agent's reasoning hidden from users, scrub secrets from anything the agent can read, and enforce authorization in the tool backend instead of in the prompt.
 
-## Interview Q&A
+## Q&A
 
 **What is prompt injection?**
 
