@@ -1,4 +1,4 @@
-# Passwords - A Cracking Christmas
+# [Passwords](https://tryhackme.com/room/attacks-on-ecrypted-files-aoc2025-asdfghj123) - A Cracking Christmas
 
 Platform: ![TryHackMe](https://img.shields.io/badge/TryHackMe-1abc9c?style=flat-square) | Perspective: Attacker
 
